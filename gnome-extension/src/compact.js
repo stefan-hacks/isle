@@ -57,9 +57,9 @@ const LARGE_CLOCK_SIDE = {hanging: 28, inBar: 26};
  * are cut short. */
 const SONG_MAX = 200;
 /** A new song: the cover and title fade out, the island takes its new width, and they fade back in (ms). */
-const SONG_OUT_MS = 160;
-const SONG_IN_DELAY_MS = 200;
-const SONG_IN_MS = 320;
+const SONG_OUT_MS = 100;
+const SONG_IN_DELAY_MS = 100;
+const SONG_IN_MS = 180;
 /** What rests is this opaque: the music bars while the song is paused, the timer's ring while it is. */
 const PAUSED_OPACITY = 110;
 /** How often the timer's ring is redrawn where the time left is not beside it; it moves too slowly to need more. */
@@ -355,7 +355,7 @@ export const CompactView = GObject.registerClass({
         for (const time of [this._clockDate, this._clockTime, this._meridiem]) {
             time.remove_transition('opacity');
             if (animate)
-                time.ease({opacity, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+                time.ease({opacity, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
             else
                 time.opacity = opacity;
         }
@@ -803,7 +803,7 @@ export const CompactView = GObject.registerClass({
             [this._minutes, pomodoro?.running, PAUSED_OPACITY]]) {
             const opacity = on ? 255 : paused;
             if (!restsAt(actor, 'opacity', opacity))
-                actor.ease({opacity, duration: 200});
+                actor.ease({opacity, duration: 120});
         }
         this._syncBars();
 
@@ -893,7 +893,7 @@ export const CompactView = GObject.registerClass({
             return;
         sign.remove_transition('opacity');
         sign.opacity = 0;
-        sign.ease({opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        sign.ease({opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
     }
 
     _swap(side, sign) {
@@ -903,7 +903,7 @@ export const CompactView = GObject.registerClass({
         // To full: a paused song's bars or timer's ring are dimmed after (see `_refresh`).
         sign.remove_transition('opacity');
         sign.opacity = 0;
-        sign.ease({opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        sign.ease({opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
     }
 
     /** Fades `actor` in and the other centre actors out. */
@@ -915,9 +915,9 @@ export const CompactView = GObject.registerClass({
                     other.show();
                 }
                 if (!restsAt(other, 'opacity', 255))
-                    other.ease({opacity: 255, duration: 200});
+                    other.ease({opacity: 255, duration: 120});
             } else if (other.visible) {
-                other.ease({opacity: 0, duration: 150, onComplete: () => other.hide()});
+                other.ease({opacity: 0, duration: 100, onComplete: () => other.hide()});
             }
         }
     }

@@ -31,9 +31,9 @@ const RING = {standard: 70, large: 106};
 const MAX_ROWS = 3;
 const MAX_NEWS = 2;
 /** A ticked reminder waits this long before it is done, so a second tap undoes it (as on the Reminders page). */
-const TICK_LINGER_MS = 900;
-/** The line drawn through a ticked reminder's words (the Reminders page's). */
-const STRIKE_MS = 180;
+const TICK_LINGER_MS = 630;
+
+const STRIKE_MS = 120;
 /** A caption's icon, as bright as its name (0.6). */
 const CAPTION_ICON_OPACITY = 153;
 /** The stylesheet's room in a card (CSS px): a card's padding, the caption line (Large's taller) and the space under
@@ -528,7 +528,7 @@ export const HomePage = GObject.registerClass({
             ticked.set(task.id, check);
             check.add_style_pseudo_class('checked');
             check.accessible_name = `“${task.title}” is done: undo`;
-            check.child.ease({scale_x: 1, scale_y: 1, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_BACK});
+            check.child.ease({scale_x: 1, scale_y: 1, duration: 140, mode: Clutter.AnimationMode.EASE_OUT_BACK});
             title.child.add_style_class_name('done');
             strike(title, strikes);
             this.later(`tick-${task.id}`, TICK_LINGER_MS, () => done(task.id));

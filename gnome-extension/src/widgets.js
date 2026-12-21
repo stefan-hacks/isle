@@ -568,7 +568,7 @@ export const Ring = GObject.registerClass({
         this._sweeping = fill;
         this.ease_property('progress', fill.progress, {
             delay: this._progress > 0 ? 0 : fill.delay,
-            duration: this._progress > 0 ? 300 : 1000,
+            duration: this._progress > 0 ? 210 : 700,
             mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
             onStopped: () => {
                 if (this._sweeping === fill)
@@ -580,7 +580,7 @@ export const Ring = GObject.registerClass({
                 scale_x: 1,
                 scale_y: 1,
                 delay: this._progress > 0 ? 0 : fill.delay,
-                duration: 450,
+                duration: 315,
                 mode: Clutter.AnimationMode.EASE_OUT_BACK,
             });
         }
@@ -906,7 +906,7 @@ class Bars extends St.BoxLayout {
             bounce.to = 0.25 + Math.random() * 0.75;
             bounce.start = -1;
             // Slowed down as ease() is.
-            bounce.duration = (180 + Math.random() * 220) * settings.slow_down_factor;
+            bounce.duration = (126 + Math.random() * 154) * settings.slow_down_factor;
             if (!bouncingBars.has(this)) {
                 this._now = 0;
                 this._last = GLib.get_monotonic_time();

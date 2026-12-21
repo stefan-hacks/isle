@@ -22,7 +22,7 @@ const SONG_WIDTH = 300;
  * island keeps its width; a longer one widens up to `MAX_WIDTH`, then its words take a second line. */
 const NOTIFICATION_WIDTH = 290;
 /** A song's cover arriving after its alert fades in over this long (ms). */
-const ART_FADE_MS = 160;
+const ART_FADE_MS = 100;
 /** Room round the badge, as much on every side (see .isle-peek-row); a pill's alert's corners (PEEK_RADIUS in
  * controller.js) are the badge's radius plus this, so they follow it. */
 const PADDING = 9;
@@ -45,13 +45,13 @@ const BOT_SIZE = 46;
 /** Its texts' widest: less its padding, the assistant and the spacing (12); see .isle-peek-row-asks. */
 const DECISION_TEXT_WIDTH = DECISION_WIDTH - 2 * PADDING - BOT_SIZE - 12;
 /** Its answer shows this long (ms), the assistant hopping or shaking, before the alert goes. */
-const ANSWERED_MS = 850;
+const ANSWERED_MS = 600;
 /** Buttons that answer (Allow, Run) take no press this soon after they show. */
-const ARMED_AFTER_MS = 500;
+const ARMED_AFTER_MS = 350;
 
 /** An icon's motion starts once the island has made room; a level bar grows a little sooner. */
-const MOTION_DELAY = 350;
-const LEVEL_DELAY = 200;
+const MOTION_DELAY = 250;
+const LEVEL_DELAY = 140;
 
 const TONE_COLORS = {
     neutral: Palette.WHITE,

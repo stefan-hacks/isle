@@ -1007,7 +1007,7 @@ export const VoiceView = GObject.registerClass({
             return;
         button.remove_all_transitions();
         button.set({opacity: 0, scale_x: 0.6, scale_y: 0.6});
-        button.ease({opacity: 255, scale_x: 1, scale_y: 1, duration: 220, mode: Clutter.AnimationMode.EASE_OUT_BACK});
+        button.ease({opacity: 255, scale_x: 1, scale_y: 1, duration: 160, mode: Clutter.AnimationMode.EASE_OUT_BACK});
     }
 
     /** Keeps the steps of the request being worked on; a new request starts the list over. */

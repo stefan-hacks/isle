@@ -18,12 +18,12 @@ import {Page} from './page.js';
 /** A card offers at most this many of its notification's buttons ("Mark as read", "Accept"). */
 const MAX_ACTIONS = 3;
 /** A cleared card fades and folds away over this long (ms). */
-const LEAVE_MS = 240;
+const LEAVE_MS = 160;
 /** Clear All starts each next card down this long after the one above it, waiting at most `STAGGER_MAX_MS`. */
-const STAGGER_MS = 24;
-const STAGGER_MAX_MS = 144;
+const STAGGER_MS = 16;
+const STAGGER_MAX_MS = 96;
 /** The empty state fades in over this long once the last card has gone (ms). */
-const EMPTY_FADE_MS = 180;
+const EMPTY_FADE_MS = 120;
 /** A card starts following a rightward drag after this far (CSS px), and clears once let go past this share of its
  * width; a two-finger swipe, whose travel is the touchpad's, past this far (CSS px). */
 const SWIPE_START_PX = 10;
@@ -32,14 +32,14 @@ const SWIPE_DISMISS_PX = 72;
 /** "Delete", behind a card dragged aside, is whole once the card is this far (CSS px). */
 const DELETE_HINT_PX = 56;
 /** A card let go short of the dismiss distance glides back over this long (ms). */
-const SWIPE_BACK_MS = 180;
+const SWIPE_BACK_MS = 120;
 /** How much a card fades as it is dragged all the way right (0..1); it fades the rest away when cleared. */
 const SWIPE_FADE = 0.65;
 /** A drag's release still clicks its way through the card's buttons for this long at most (µs). */
 const SWIPE_CLICK_BLOCK_US = 50000;
 /** Two-finger swipe: CSS px a card moves per smooth-scroll unit, and when the swipe has rested this long (ms). */
 const SWIPE_SCROLL_PX = 48;
-const SWIPE_GAP_MS = 180;
+const SWIPE_GAP_MS = 120;
 /** Smooth-scroll travel before a two-finger swipe picks an axis (units, ~12 CSS px). */
 const SWIPE_SCROLL_LOCK = 0.25;
 

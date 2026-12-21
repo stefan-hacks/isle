@@ -198,12 +198,12 @@ const ViewsMask = shaderEffect('ViewsMask', {frame: 4, body: 4, corner: 4, pill:
 const RimLight = shaderEffect('RimLight', RIM_UNIFORMS, rimCode(effectPoint('frame.xy')), OUTLINE + RIM_FUNCTIONS);
 
 /** Cross-fade timings in milliseconds. */
-const FADE_OUT = 160;
-const FADE_IN = 320;
+const FADE_OUT = 110;
+const FADE_IN = 220;
 /** Auto-hide draws the closed island up into the top edge (ms), and back down; it fades over the last part of
  * going, so nothing is left at the edge, and over the first part of coming. */
-const AUTO_HIDE_UP = 260;
-const AUTO_HIDE_DOWN = 300;
+const AUTO_HIDE_UP = 180;
+const AUTO_HIDE_DOWN = 210;
 const AUTO_HIDE_FADE_SHARE = 0.35;
 /** The incoming view waits for the shape to make room before appearing. */
 const FADE_IN_DELAY = 120;

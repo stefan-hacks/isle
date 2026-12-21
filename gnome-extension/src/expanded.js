@@ -30,8 +30,8 @@ export const BOTTOM_PADDING = 20;
 
 /** With Settings → Behaviour → Switch tabs on hover: the pointer rests this long on a tab before its page opens
  * (ms), so passing over the tabs opens none; and not this soon after the island opened under the pointer. */
-const HOVER_TAB_MS = 150;
-const HOVER_TAB_AFTER_OPEN_MS = 400;
+const HOVER_TAB_MS = 100;
+const HOVER_TAB_AFTER_OPEN_MS = 280;
 
 /** Each page's tab: its icon, and the label shown while it is open (Home's cards are captioned the same). */
 export const TABS = {
@@ -56,20 +56,20 @@ const SETTINGS_OPACITY = 153;
 /** The music bars' opacity while the song is paused, as on the closed island. */
 const PAUSED_BARS_OPACITY = 110;
 const SLIDE_DISTANCE = 48;
-const SLIDE_DURATION = 260;
+const SLIDE_DURATION = 180;
 /** While open, a page that changed out of sight is built and laid out ahead this long after, at most this
  * often (a download's notification updates every second), each shown out of sight for this long. */
-const OPEN_WARM_MS = 600;
+const OPEN_WARM_MS = 420;
 const OPEN_WARM_GAP_MS = 10000;
-const OPEN_WARM_STEP_MS = 60;
+const OPEN_WARM_STEP_MS = 42;
 /** Touchpad travel (in wheel clicks) over the header that turns a page; one page a swipe. */
 const SWIPE_STEP = 1.5;
 /** Wheel travel over the header that turns a page; a long spin turns several. */
 const WHEEL_STEP = 1;
 /** Minimum time between pages turned by a spinning wheel. */
-const WHEEL_REPEAT_MS = 200;
+const WHEEL_REPEAT_MS = 140;
 /** A pause this long between scroll events starts a new gesture. */
-const GESTURE_GAP_MS = 180;
+const GESTURE_GAP_MS = 120;
 
 // Header and pager of the open island; the island itself sizes and tints around it.
 export const ExpandedView = GObject.registerClass({
